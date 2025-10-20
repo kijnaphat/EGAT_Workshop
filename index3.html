@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make.com: ปฏิวัติการทำงานด้วยระบบอัตโนมัติสำหรับองค์กร</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <!-- Chosen Palette: Deep Indigo & Warm Beige (Enhanced Contrast and Depth) -->
+    <!-- Application Structure Plan: Divided into seven thematic sections with sticky navigation: 1) Hero (Impact), 2) Core Value Pillars (4 detailed cards), 3) Core Concept (Interactive Flow), 4) Automation Impact (Charts + Real-time KPI simulation), 5) Use Cases (Tabbed practical flows), 6) Advanced Features (Accordion for detail), and 7) AI Workshop (Interactive Step-by-Step Guide). The structure is designed for executive clarity: Value -> Mechanism -> Measurable Results -> Practical Application -> Technical Deep Dive. -->
+    <!-- Visualization & Content Choices: Uses an interactive HTML/CSS diagram for the Core Concept. Simulated Metrics Dashboard (Chart.js Bar/Doughnut) quantifies benefits. Added a dynamic counter (Real-time Metric) to simulate system speed. The AI Workshop uses a detailed, interactive accordion structure to present complex steps clearly. NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            scroll-padding-top: 5rem; /* For sticky header */
+        }
+        .flow-arrow {
+            position: relative;
+            width: 2.5rem;
+            height: 3px;
+            background-color: #4338ca; /* Indigo-700 */
+            margin: 0 1.5rem;
+            border-radius: 1.5px;
+        }
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: -5px;
+            border: solid #4338ca;
+            border-width: 0 3px 3px 0;
+            display: inline-block;
+            padding: 5px;
+            transform: rotate(-45deg);
+        }
+        .nav-link.active {
+            color: #4f46e5;
+            border-bottom: 3px solid #4f46e5;
+        }
+        .tab-active {
+            border-color: #4f46e5;
+            background-color: #eef2ff;
+            color: #4f46e5;
+            border-bottom-width: 3px;
+        }
+        .accordion-content, .step-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 380px; /* Slightly increased height for better visual impact */
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 320px;
+            }
+            .flow-arrow {
+                height: 2px;
+                width: 1rem;
+                margin: 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800">
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-xl">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-extrabold text-indigo-700">Make.com Dashboard</h1>
+            <div class="hidden lg:flex space-x-6 text-sm font-semibold">
+                <a href="#what-and-why" class="nav-link py-2 transition-colors duration-200 hover:text-indigo-600">คุณค่าหลัก</a>
+                <a href="#how-it-works" class="nav-link py-2 transition-colors duration-200 hover:text-indigo-600">กลไกการทำงาน</a>
+                <a href="#automation-impact" class="nav-link py-2 transition-colors duration-200 hover:text-indigo-600">ผลกระทบเชิงตัวเลข</a>
+                <a href="#use-cases" class="nav-link py-2 transition-colors duration-200 hover:text-indigo-600">กรณีศึกษา</a>
+                <a href="#advanced-features" class="nav-link py-2 transition-colors duration-200 hover:text-indigo-600">เครื่องมือขั้นสูง</a>
+                <a href="#ai-workshop" class="nav-link py-2 transition-colors duration-200 hover:text-indigo-600">เวิร์กช็อป AI Automation</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 md:py-16">
+
+        <!-- Section 1: Hero (Impact Focus) -->
+        <header class="text-center mb-16 md:mb-24 pt-10">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 mb-4 tracking-tight leading-tight">ปลดล็อกศักยภาพ AI ด้วย Make.com</h1>
+            <p class="text-2xl md:text-4xl text-indigo-800 font-bold mt-4">แพลตฟอร์มผสานระบบและ AI เพื่อการวิเคราะห์ข้อมูลทันที</p>
+            <p class="mt-6 max-w-4xl mx-auto text-xl text-slate-700">เปลี่ยนข้อมูลดิบ (รูปภาพ, เอกสาร) ให้เป็น Insight ที่พร้อมใช้งานทันที โดยเชื่อมต่อ Line, Google Sheets และ AI อย่างไร้รอยต่อ</p>
+        </header>
+
+        <!-- Section 2: Core Value Pillars (Detailed) -->
+        <section id="what-and-why" class="mb-16 md:mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-slate-900">4 เสาหลักของคุณค่าทางธุรกิจที่เชื่อมโยง AI Automation</h2>
+                <p class="mt-3 max-w-4xl mx-auto text-lg text-slate-600">Make.com มอบเครื่องมือที่ช่วยให้องค์กรของคุณผสานเทคโนโลยี AI เข้ากับการทำงานในชีวิตประจำวัน</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-indigo-600 hover:shadow-2xl transition-all duration-300">
+                    <div class="text-4xl text-indigo-700 mb-4">📈</div>
+                    <h3 class="text-2xl font-bold mb-2 text-slate-900">Scalability (ขยายขนาด)</h3>
+                    <p class="text-slate-600">รองรับปริมาณธุรกรรมที่สูงขึ้นอย่างก้าวกระโดด ทำให้ระบบอัตโนมัติเติบโตไปพร้อมกับธุรกิจของคุณโดยไม่มีข้อจำกัด</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-indigo-600 hover:shadow-2xl transition-all duration-300">
+                    <div class="text-4xl text-indigo-700 mb-4">⚙️</div>
+                    <h3 class="text-2xl font-bold mb-2 text-slate-900">Data Transformation (การแปลงข้อมูล)</h3>
+                    <p class="text-slate-600">เปลี่ยนข้อมูลที่ไม่เป็นระเบียบ (รูปภาพ, ข้อความแชท) ให้เป็น JSON ที่สะอาดและพร้อมใช้ทันทีด้วย AI Module (หัวใจของเวิร์กช็อป)</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-indigo-600 hover:shadow-2xl transition-all duration-300">
+                    <div class="text-4xl text-indigo-700 mb-4">🔗</div>
+                    <h3 class="text-2xl font-bold mb-2 text-slate-900">Hyper-Connectivity (การเชื่อมต่อขั้นสูง)</h3>
+                    <p class="text-slate-600">เชื่อมต่อแอปพลิเคชันหลากหลาย เช่น Line Chat, Gemini AI API, และ Google Sheets ให้ทำงานเป็น Scenario เดียวได้อย่างสมบูรณ์แบบ</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-indigo-600 hover:shadow-2xl transition-all duration-300">
+                    <div class="text-4xl text-indigo-700 mb-4">🧑‍💻</div>
+                    <h3 class="text-2xl font-bold mb-2 text-slate-900">Citizen Development</h3>
+                    <p class="text-slate-600">ให้อำนาจพนักงานที่ไม่ใช่โปรแกรมเมอร์ (Non-coders) สามารถสร้างและบำรุงรักษา Workflow ของตนเองได้ด้วย Visual Builder</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: How It Works (Enhanced Interactive Flow) -->
+        <section id="how-it-works" class="mb-16 md:mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-slate-900">กลไกหลัก: Scenario (ผังงาน) ที่ขับเคลื่อน AI</h2>
+                <p class="mt-3 max-w-3xl mx-auto text-lg text-slate-600">Scenario คือผังการทำงานที่สร้างขึ้นเพื่อแก้ปัญหาทางธุรกิจหนึ่ง ๆ คลิกที่แต่ละ Module เพื่อดูตัวอย่างในเวิร์กช็อป</p>
+            </div>
+            <div class="bg-white p-10 rounded-2xl shadow-2xl border-4 border-indigo-200">
+                <div class="lg:flex lg:items-center lg:space-x-12">
+                    <div class="flex-1">
+                        <p class="text-sm font-bold text-indigo-700 mb-4 uppercase tracking-wider">ผังการทำงานอัตโนมัติ (SCENARIO FLOW)</p>
+                        <div class="flex items-center justify-center flex-wrap md:flex-nowrap">
+                            <div id="trigger" class="interactive-module cursor-pointer border-4 border-indigo-700 bg-indigo-100 text-indigo-900 font-bold py-5 px-7 rounded-full text-center transition-all transform hover:scale-105 shadow-lg min-w-[130px]">
+                                1. Trigger
+                            </div>
+                            <div class="flow-arrow hidden md:block"></div>
+                            <div id="search" class="interactive-module cursor-pointer border-4 border-gray-300 bg-gray-100 text-slate-800 font-semibold py-5 px-7 rounded-full text-center my-4 md:my-0 transition-all transform hover:scale-105 shadow-lg min-w-[130px]">
+                                2. Search
+                            </div>
+                            <div class="flow-arrow hidden md:block"></div>
+                            <div id="action" class="interactive-module cursor-pointer border-4 border-gray-300 bg-gray-100 text-slate-800 font-semibold py-5 px-7 rounded-full text-center transition-all transform hover:scale-105 shadow-lg min-w-[130px]">
+                                3. Action
+                            </div>
+                        </div>
+                    </div>
+                    <div id="explanation-box" class="flex-1 mt-8 lg:mt-0 bg-indigo-50 p-8 rounded-xl min-h-[240px] border border-indigo-200">
+                        <h4 id="explanation-title" class="text-2xl font-extrabold text-indigo-800 mb-3"></h4>
+                        <p id="explanation-text" class="text-slate-700 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Automation Impact (Charts + Real-Time KPI) -->
+        <section id="automation-impact" class="mb-16 md:mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-slate-900">ผลกระทบเชิงตัวเลข: ROI และประสิทธิภาพ</h2>
+                <p class="mt-3 max-w-4xl mx-auto text-lg text-slate-600">แสดงให้เห็นถึงผลลัพธ์ที่วัดผลได้ ทั้งในแง่ของเวลาที่ประหยัดได้ และความเร็วในการประมวลผลธุรกรรม</p>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Real-Time Metric Counter (Simulated) -->
+                <div class="bg-indigo-700 p-6 rounded-2xl shadow-2xl text-white flex flex-col items-center justify-center">
+                    <h3 class="text-xl font-bold mb-2 opacity-90">ธุรกรรมที่ประมวลผลแบบ Real-Time</h3>
+                    <p class="text-sm opacity-80 mb-4">(Simulated Transaction Execution)</p>
+                    <div class="text-6xl md:text-7xl font-extrabold" id="realTimeCount">0</div>
+                    <p class="text-2xl font-bold mt-2">สำเร็จแล้ว!</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-xl border-2 border-gray-100 flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">1. การลดเวลาทำงานซ้ำซากต่อเดือน</h3>
+                    <p class="text-sm text-slate-500 mb-4">ประหยัดเวลารวม 87.5% ต่อเดือนเมื่อเปลี่ยนจาก Manual เป็น Automated Process</p>
+                    <div class="chart-container">
+                        <canvas id="timeSavedChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-xl border-2 border-gray-100 flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">2. อัตราความแม่นยำของข้อมูล</h3>
+                    <p class="text-sm text-slate-500 mb-4">ความแม่นยำในการโอนถ่ายข้อมูล เมื่อเทียบกับการจัดการด้วยมนุษย์</p>
+                    <div class="chart-container">
+                        <canvas id="accuracyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Use Cases (Enhanced Flow Visualization) -->
+        <section id="use-cases" class="mb-16 md:mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-slate-900">กรณีศึกษาเฉพาะทางที่สร้างผลตอบแทนสูงสุด</h2>
+                <p class="mt-3 max-w-4xl mx-auto text-lg text-slate-600">เจาะลึกตัวอย่าง Workflow ที่ได้รับการพิสูจน์แล้วว่าช่วยเร่งความเร็วในการดำเนินงานและเพิ่มรายได้</p>
+            </div>
+            <div>
+                <div class="flex justify-center border-b border-slate-300 mb-8">
+                    <button data-tab="lead-mgmt" class="use-case-tab py-3 px-6 font-extrabold transition-colors duration-300 tab-active text-base">Case 1: การจัดการเอกสารด้วย AI (AI-Powered Document Intake)</button>
+                    <button data-tab="internal-collab" class="use-case-tab py-3 px-6 font-extrabold text-slate-500 border-b-3 border-transparent transition-colors duration-300 text-base">Case 2: การรายงานสถานะโครงการอัตโนมัติ (Internal Operations)</button>
+                </div>
+                <div id="use-cases-content">
+                    <!-- Case 1 Content (Workshop Focus) -->
+                    <div id="lead-mgmt" class="use-case-content">
+                        <div class="bg-white p-10 rounded-2xl shadow-2xl border-l-4 border-green-600">
+                            <h3 class="text-2xl font-bold text-green-700 mb-4 text-center">Flow: ดึงข้อมูลที่ดินจาก Line เข้า Google Sheets</h3>
+                            <div class="flex items-center justify-center flex-wrap p-4 bg-slate-50 rounded-lg border border-slate-200">
+                                <div class="flex flex-col items-center mx-2 my-2">
+                                    <span class="text-3xl mb-1">💬</span>
+                                    <div class="font-medium text-xs text-center py-1.5 px-3 bg-green-100 text-green-800 rounded-md">Trigger: Line Message</div>
+                                </div>
+                                <div class="flow-arrow hidden sm:block"></div>
+                                <div class="flex flex-col items-center mx-2 my-2">
+                                    <span class="text-3xl mb-1">🖼️</span>
+                                    <div class="font-medium text-xs text-center py-1.5 px-3 bg-blue-100 text-blue-800 rounded-md">Download Image (สมุดสนาม)</div>
+                                </div>
+                                <div class="flow-arrow hidden sm:block"></div>
+                                <div class="flex flex-col items-center mx-2 my-2">
+                                    <span class="text-3xl mb-1">🧠</span>
+                                    <div class="font-medium text-xs text-center py-1.5 px-3 bg-indigo-100 text-indigo-800 rounded-md">AI Analyze (Gemini API)</div>
+                                </div>
+                                <div class="flow-arrow hidden sm:block"></div>
+                                <div class="flex flex-col items-center mx-2 my-2">
+                                    <span class="text-3xl mb-1">📊</span>
+                                    <div class="font-medium text-xs text-center py-1.5 px-3 bg-red-100 text-red-800 rounded-md">Save Structured Data (Sheets)</div>
+                                </div>
+                            </div>
+                            <div class="mt-6 text-center bg-green-50 p-5 rounded-xl border border-green-200">
+                                <p class="font-bold text-slate-900 mb-1">ประโยชน์สูงสุด:</p>
+                                <p class="text-slate-700">เปลี่ยนภาพถ่ายเอกสารให้เป็นข้อมูลตารางที่พร้อมวิเคราะห์ได้ทันที ไม่ต้องพิมพ์ซ้ำ ลดการทำงานซ้ำซาก 100% ในกระบวนการ Data Entry</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Case 2 Content -->
+                    <div id="internal-collab" class="use-case-content hidden">
+                        <div class="bg-white p-10 rounded-2xl shadow-2xl border-l-4 border-yellow-600">
+                            <h3 class="text-2xl font-bold text-yellow-700 mb-4 text-center">Flow: การแจ้งเตือนสถานะโครงการข้ามแพลตฟอร์ม</h3>
+                            <div class="flex items-center justify-center flex-wrap p-4 bg-slate-50 rounded-lg border border-slate-200">
+                                <div class="flex flex-col items-center mx-2 my-2">
+                                    <span class="text-3xl mb-1">🛠️</span>
+                                    <div class="font-medium text-xs text-center py-1.5 px-3 bg-blue-100 text-blue-800 rounded-md">Task Completed (JIRA/ASANA)</div>
+                                </div>
+                                <div class="flow-arrow hidden sm:block"></div>
+                                <div class="flex flex-col items-center mx-2 my-2">
+                                    <span class="text-3xl mb-1">📝</span>
+                                    <div class="font-medium text-xs text-center py-1.5 px-3 bg-orange-100 text-orange-800 rounded-md">Format Report Data</div>
+                                </div>
+                                <div class="flow-arrow hidden sm:block"></div>
+                                <div class="flex flex-col items-center mx-2 my-2">
+                                    <span class="text-3xl mb-1">📢</span>
+                                    <div class="font-medium text-xs text-center py-1.5 px-3 bg-red-100 text-red-800 rounded-md">Notify Team (Slack/Email)</div>
+                                </div>
+                            </div>
+                            <div class="mt-6 text-center bg-yellow-50 p-5 rounded-xl border border-yellow-200">
+                                <p class="font-bold text-slate-900 mb-1">ประโยชน์สูงสุด:</p>
+                                <p class="text-slate-700">ทีมรับทราบความคืบหน้าของโครงการทันทีที่เกิดการอัปเดต โดยไม่ต้องสลับแอปพลิเคชัน ลดการประชุมติดตามงานและเพิ่มความโปร่งใสในทีม</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Advanced Features (Accordion) -->
+        <section id="advanced-features" class="mb-16 md:mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-slate-900">คุณสมบัติระดับเทพ: สร้าง Workflow ที่เหนือกว่า</h2>
+                <p class="mt-3 max-w-4xl mx-auto text-lg text-slate-600">เครื่องมือเชิงยุทธศาสตร์ที่ช่วยให้ Scenario ของคุณมีความยืดหยุ่น ความฉลาด และความทนทานในระดับ Enterprise</p>
+            </div>
+            <div class="max-w-5xl mx-auto space-y-5" id="accordion-container">
+                <div class="accordion-item bg-white rounded-xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-l-6 border-indigo-500">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left font-bold text-slate-900">
+                        <span>Filters & Routers (การกำหนดเส้นทางและเงื่อนไข)</span>
+                        <span class="accordion-icon text-2xl transition-transform duration-300">➕</span>
+                    </button>
+                    <div class="accordion-content bg-gray-50 rounded-b-xl">
+                        <p class="p-6 pt-0 text-slate-700">ใช้ **Routers** เพื่อแยกข้อมูลออกเป็นหลายเส้นทาง และใช้ **Filters** เพื่อกำหนดเงื่อนไขการทำงานในแต่ละเส้นทางอย่างละเอียด ทำให้สามารถจัดการ Logic ที่ซับซ้อน (Multi-branching Logic) ได้ใน Scenario เดียว</p>
+                    </div>
+                </div>
+                <div class="accordion-item bg-white rounded-xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-l-6 border-indigo-500">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left font-bold text-slate-900">
+                        <span>Data Transformation Tools & Functions</span>
+                        <span class="accordion-icon text-2xl transition-transform duration-300">➕</span>
+                    </button>
+                    <div class="accordion-content bg-gray-50 rounded-b-xl">
+                        <p class="p-6 pt-0 text-slate-700">มีชุดเครื่องมือฟังก์ชันสำเร็จรูปที่ทรงพลัง **(Built-in Functions)** สำหรับการปรับแต่งข้อมูล เช่น การรวมโครงสร้างข้อมูลที่แตกต่างกัน (Aggregators), การคำนวณทางคณิตศาสตร์ และการจัดการข้อมูล JSON/XML เพื่อให้ทุกระบบปลายทางได้รับข้อมูลในรูปแบบที่ถูกต้อง</p>
+                    </div>
+                </div>
+                <div class="accordion-item bg-white rounded-xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-l-6 border-indigo-500">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left font-bold text-slate-900">
+                        <span>Error Handling & Failover (ความทนทานของระบบ)</span>
+                        <span class="accordion-icon text-2xl transition-transform duration-300">➕</span>
+                    </button>
+                    <div class="accordion-content bg-gray-50 rounded-b-xl">
+                        <p class="p-6 pt-0 text-slate-700">ระบบ **Error Handling** ที่กำหนดได้เอง (Customizable) เช่น การตั้งค่าให้ Scenario ลองทำงานซ้ำ (Retry) ตามจำนวนครั้งที่กำหนด หรือใช้ **Break/Commit Directives** เพื่อจัดการ Transactional Integrity ในกรณีที่การเชื่อมต่อล้มเหลว</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 7: AI Automation Workshop (New Section) -->
+        <section id="ai-workshop" class="mb-16 md:mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-slate-900">เวิร์กช็อป AI Automation: Line -> Gemini -> Sheets</h2>
+                <p class="mt-3 max-w-4xl mx-auto text-lg text-slate-600">เปลี่ยนภาพถ่ายเอกสารที่ดินจาก Line ให้เป็นข้อมูลดิจิทัลโดยอัตโนมัติ ด้วยพลังของ Make.com และ Google AI Gemini</p>
+                
+                <!-- Tools Table -->
+                <div class="mt-8 p-6 bg-indigo-50 rounded-2xl shadow-xl border border-indigo-200 max-w-5xl mx-auto text-left">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4">I. การเตรียมการเบื้องต้นและเครื่องมือ</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white rounded-xl shadow-inner">
+                            <thead>
+                                <tr class="bg-indigo-100 text-indigo-700 uppercase text-sm leading-normal">
+                                    <th class="py-3 px-6 text-left">เครื่องมือ</th>
+                                    <th class="py-3 px-6 text-left">วัตถุประสงค์</th>
+                                    <th class="py-3 px-6 text-left">แหล่งข้อมูล</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-600 text-sm font-light">
+                                <tr class="border-b border-gray-200 hover:bg-gray-100">
+                                    <td class="py-3 px-6 text-left whitespace-nowrap font-medium">make.com</td>
+                                    <td class="py-3 px-6 text-left">สร้าง Workflow Automation (Scenario)</td>
+                                    <td class="py-3 px-6 text-left">เว็บไซต์ make.com</td>
+                                </tr>
+                                <tr class="border-b border-gray-200 hover:bg-gray-100">
+                                    <td class="py-3 px-6 text-left whitespace-nowrap font-medium">Line Developers</td>
+                                    <td class="py-3 px-6 text-left">ตั้งค่า Line OA และสร้าง Webhook</td>
+                                    <td class="py-3 px-6 text-left">เว็บไซต์ Line Developers Console</td>
+                                </tr>
+                                <tr class="border-b border-gray-200 hover:bg-gray-100">
+                                    <td class="py-3 px-6 text-left whitespace-nowrap font-medium">Google AI Gemini</td>
+                                    <td class="py-3 px-6 text-left">วิเคราะห์รูปภาพและดึงข้อมูล</td>
+                                    <td class="py-3 px-6 text-left">เว็บไซต์ aistudio.google.com</td>
+                                </tr>
+                                <tr class="hover:bg-gray-100">
+                                    <td class="py-3 px-6 text-left whitespace-nowrap font-medium">Google Sheets</td>
+                                    <td class="py-3 px-6 text-left">จัดเก็บข้อมูลที่วิเคราะห์ได้</td>
+                                    <td class="py-3 px-6 text-left">สร้างไฟล์ใหม่บน Google Drive</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-5xl mx-auto space-y-5">
+                <h3 class="text-3xl font-bold text-slate-900 mt-12 mb-6 border-b-4 border-indigo-300 pb-2">II. การสร้าง Scenario (Workflow) ใน make.com - 6 ขั้นตอน</h3>
+
+                <!-- Step 1 Accordion -->
+                <div class="workshop-step-item bg-white rounded-xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-l-6 border-indigo-600">
+                    <button class="step-header w-full flex justify-between items-center p-6 text-left font-extrabold text-slate-900">
+                        <span class="text-xl">1. รับข้อมูลจาก Line (Line - Watch Event)</span>
+                        <span class="step-icon text-2xl transition-transform duration-300">➕</span>
+                    </button>
+                    <div class="step-content bg-gray-50 rounded-b-xl">
+                        <div class="p-6 pt-0 text-slate-700">
+                            <p class="font-bold mb-2 text-indigo-700">การตั้งค่า Webhook และ Trigger:</p>
+                            <ul class="list-disc pl-5 mt-3 space-y-2">
+                                <li>Module: <span class="font-mono bg-yellow-100 p-0.5 rounded">Line</span> | Action: <span class="font-mono bg-yellow-100 p-0.5 rounded">Watch events</span></li>
+                                <li>**การตั้งค่า Webhook:** สร้าง Connection ด้วย **Channel Access Token** -> Copy Webhook URL -> วางใน Line Developers Console และเปิดใช้งาน Webhook</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 Accordion -->
+                <div class="workshop-step-item bg-white rounded-xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-l-6 border-indigo-600">
+                    <button class="step-header w-full flex justify-between items-center p-6 text-left font-extrabold text-slate-900">
+                        <span class="text-xl">2. ดาวน์โหลดไฟล์แนบ (Line - Download message attachment)</span>
+                        <span class="step-icon text-2xl transition-transform duration-300">➕</span>
+                    </button>
+                    <div class="step-content bg-gray-50 rounded-b-xl">
+                        <div class="p-6 pt-0 text-slate-700">
+                            <p class="font-bold mb-2 text-indigo-700">การดึงไฟล์ภาพจากข้อความ:</p>
+                            <ul class="list-disc pl-5 mt-3 space-y-2">
+                                <li>Module: <span class="font-mono bg-yellow-100 p-0.5 rounded">Line</span> | Action: <span class="font-mono bg-yellow-100 p-0.5 rounded">Download message attachment</span></li>
+                                <li>**Message ID:** เลือกตัวแปร <span class="font-mono bg-gray-200 p-0.5 rounded">Message ID</span> จาก **ขั้นตอนที่ 1** เพื่อระบุไฟล์ที่ต้องการดาวน์โหลด</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 Accordion -->
+                <div class="workshop-step-item bg-white rounded-xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-l-6 border-indigo-600">
+                    <button class="step-header w-full flex justify-between items-center p-6 text-left font-extrabold text-slate-900">
+                        <span class="text-xl">3. อัปโหลดไฟล์ขึ้น Gemini (Google AI Gemini - Upload a file)</span>
+                        <span class="step-icon text-2xl transition-transform duration-300">➕</span>
+                    </button>
+                    <div class="step-content bg-gray-50 rounded-b-xl">
+                        <div class="p-6 pt-0 text-slate-700">
+                            <p class="font-bold mb-2 text-indigo-700">การส่งไฟล์เข้าสู่ AI API:</p>
+                            <ul class="list-disc pl-5 mt-3 space-y-2">
+                                <li>Module: <span class="font-mono bg-yellow-100 p-0.5 rounded">Google AI Gemini</span> | Action: <span class="font-mono bg-yellow-100 p-0.5 rounded">Upload a file</span></li>
+                                <li>**Connection:** ใช้ **API Key** จาก <span class="font-bold">aistudio.google.com</span> เพื่อเชื่อมต่อ</li>
+                                <li>**File:** ระบบจะเลือกไฟล์ที่ดาวน์โหลดมาจาก **ขั้นตอนที่ 2** โดยอัตโนมัติ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 Accordion -->
+                <div class="workshop-step-item bg-white rounded-xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-l-6 border-indigo-600">
+                    <button class="step-header w-full flex justify-between items-center p-6 text-left font-extrabold text-slate-900">
+                        <span class="text-xl">4. วิเคราะห์และดึงข้อมูล (Google AI Gemini - Create a Completion)</span>
+                        <span class="step-icon text-2xl transition-transform duration-300">➕</span>
+                    </button>
+                    <div class="step-content bg-gray-50 rounded-b-xl">
+                        <div class="p-6 pt-0 text-slate-700 space-y-4">
+                            <p class="font-bold text-indigo-700">หัวใจหลัก: การกำหนด Prompt และโครงสร้าง JSON:</p>
+                            
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Action: <span class="font-mono bg-yellow-100 p-0.5 rounded">Create a Completion</span> | Model: <span class="font-mono bg-gray-200 p-0.5 rounded">Gemini 1.5 Flash</span></li>
+                                <li>**File URI:** เลือกตัวแปร URI ที่มาจาก **ขั้นตอนที่ 3** (ไฟล์ที่อัปโหลดแล้ว)</li>
+                            </ul>
+
+                            <h4 class="font-extrabold mt-4 text-slate-800">Prompt 1: System Prompt (กำหนดบทบาท AI)</h4>
+                            <p class="text-sm italic">ใช้กำหนดบทบาทของ AI, กำหนด Field ที่ต้องการ และกำหนดโครงสร้าง JSON โดยรวม (คัดลอกข้อความด้านล่างนี้ได้เลย)</p>
+                            <pre class="bg-gray-800 text-green-300 p-4 rounded-lg overflow-x-auto text-sm shadow-md"><code>You are an expert data extraction AI assistant specializing in land records. Your primary function is to accurately extract specific information from the provided image of a land document, and format it strictly into a valid JSON object. Do not include any explanatory text, greetings, or conversational filler in your response. Your output must be only the JSON object. If a specific piece of information cannot be found, use a null value for that field.
+
+The required fields are:
+1. Land Plot Number (เลขแปลงที่ดิน): The official identification number of the land plot.
+2. Owner's Full Name (ชื่อ-นามสกุล): The full name of the land owner.
+3. Area Size (ขนาดพื้นที่): The total area of the land plot (include units if present, e.g., Rai-Ngan-Wah or square meters).
+4. Land Use (การใช้ประโยชน์ที่ดิน): The designated or actual use of the land (e.g., residential, agricultural, commercial).
+
+The expected JSON schema is:
+{
+  "land_plot_number": "value or null",
+  ""owner_full_name"": "value or null",
+  "area_size": "value or null",
+  "land_use": "value or null"
+}
+</code></pre>
+
+                            <h4 class="font-extrabold mt-4 text-slate-800">Prompt 2: Text Prompt (คำสั่งดึงข้อมูลและ JSON Schema)</h4>
+                            <p class="text-sm italic">ใช้ส่งคำสั่งสุดท้ายและกำหนดโครงสร้าง JSON ที่ต้องการให้ AI ตอบกลับ (คัดลอกข้อความด้านล่างนี้ได้เลย)</p>
+                            <pre class="bg-gray-800 text-green-300 p-4 rounded-lg overflow-x-auto text-sm shadow-md"><code>extract these specific fields: land_plot_number, full_name, area_size, and land_use_description.
+Format the output as a single, valid JSON object with the following keys and data types:
+- land_plot_number: (string) The number or identifier of the land plot.
+- full_name: (string) The full name (name and surname) of the person associated with the record.
+- area_size: (string) The area size of the land plot, including the units as written (e.g., Rai-Ngan-Wah).
+- land_use_description: (string) The description of how the land is being used or the nature of the transaction.
+If any field cannot be found, use null as its value. Your response must contain ONLY the raw JSON object, without any surrounding text, explanations, or markdown formatting like `json`.</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 Accordion -->
+                <div class="workshop-step-item bg-white rounded-xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-l-6 border-indigo-600">
+                    <button class="step-header w-full flex justify-between items-center p-6 text-left font-extrabold text-slate-900">
+                        <span class="text-xl">5. คลีนข้อมูล JSON (JSON - Parse JSON)</span>
+                        <span class="step-icon text-2xl transition-transform duration-300">➕</span>
+                    </button>
+                    <div class="step-content bg-gray-50 rounded-b-xl">
+                        <div class="p-6 pt-0 text-slate-700">
+                            <p class="font-bold mb-2 text-indigo-700">การแปลงข้อมูลดิบให้ใช้งานได้:</p>
+                            <ul class="list-disc pl-5 mt-3 space-y-2">
+                                <li>Action: <span class="font-mono bg-yellow-100 p-0.5 rounded">Parse JSON</span></li>
+                                <li>**Data Structure:** สร้าง Data Structure จากตัวอย่าง JSON ใน Prompt **ขั้นตอนที่ 4**</li>
+                                <li>**JSON String (สำคัญ):** ใช้ฟังก์ชัน <span class="font-mono bg-red-100 p-0.5 rounded">{{replace(replace(4.result; "```json"; emptystring); "```"; emptystring)}}</span> เพื่อตัด Markdown code blocks ที่อาจติดมากับ Result ของ AI</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6 Accordion -->
+                <div class="workshop-step-item bg-white rounded-xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-l-6 border-indigo-600">
+                    <button class="step-header w-full flex justify-between items-center p-6 text-left font-extrabold text-slate-900">
+                        <span class="text-xl">6. บันทึกข้อมูลเข้า Google Sheets (Google Sheets - Add a Row)</span>
+                        <span class="step-icon text-2xl transition-transform duration-300">➕</span>
+                    </button>
+                    <div class="step-content bg-gray-50 rounded-b-xl">
+                        <div class="p-6 pt-0 text-slate-700">
+                            <p class="font-bold mb-2 text-indigo-700">การจัดเก็บผลลัพธ์ในฐานข้อมูล:</p>
+                            <ul class="list-disc pl-5 mt-3 space-y-2">
+                                <li>Action: <span class="font-mono bg-yellow-100 p-0.5 rounded">Add a Row</span></li>
+                                <li>**Mapping:** เชื่อมโยงตัวแปรข้อมูลที่คลีนแล้วจาก **ขั้นตอนที่ 5** เข้ากับหัวคอลัมน์ของ Google Sheets ที่เตรียมไว้ล่วงหน้า</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: CTA -->
+        <footer class="text-center bg-indigo-800 p-16 rounded-2xl shadow-2xl">
+            <h2 class="text-4xl font-extrabold text-white">การตัดสินใจเพื่ออนาคตของระบบงานอัตโนมัติ</h2>
+            <p class="mt-4 max-w-2xl mx-auto text-indigo-200 text-lg">Make.com คือพันธมิตรทางเทคโนโลยีที่จะช่วยให้องค์กรของคุณมุ่งเน้นไปที่นวัตกรรมและการเติบโต</p>
+            <a href="https://www.make.com/" target="_blank" rel="noopener noreferrer" class="mt-10 inline-block bg-green-400 text-indigo-800 font-extrabold text-xl py-4 px-12 rounded-full hover:bg-green-300 transition-colors duration-300 shadow-xl transform hover:scale-105 uppercase tracking-wider">
+                เริ่มการทดลองใช้งานระดับ Enterprise
+            </a>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- Real-Time Counter Logic ---
+            const realTimeCountEl = document.getElementById('realTimeCount');
+            let count = 0;
+            const targetCount = 34567; // A simulated high number
+            const duration = 4000; // 4 seconds for simulation
+            const increment = Math.ceil(targetCount / (duration / 50)); // Calculate smooth increment
+
+            const counterInterval = setInterval(() => {
+                count += increment;
+                if (count >= targetCount) {
+                    count = targetCount;
+                    clearInterval(counterInterval);
+                }
+                realTimeCountEl.textContent = count.toLocaleString('en-US');
+            }, 50);
+
+            // --- Sticky Navigation Active State ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            function onScroll() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100; // Offset for sticky header
+                    if (scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.href.includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', onScroll);
+
+
+            // --- How It Works Section Logic ---
+            const modules = document.querySelectorAll('.interactive-module');
+            const explanationTitle = document.getElementById('explanation-title');
+            const explanationText = document.getElementById('explanation-text');
+
+            const explanations = {
+                trigger: {
+                    title: "Trigger (จุดเริ่มต้นของ Flow)",
+                    text: "Module นี้กำหนดจุดเริ่มต้นของ Scenario ซึ่งในเวิร์กช็อปคือ 'เมื่อมีผู้ใช้ส่งข้อความหรือรูปภาพมาใน Line OA'"
+                },
+                search: {
+                    title: "Search (ค้นหาและดึงข้อมูล)",
+                    text: "Module นี้ทำหน้าที่ดึงไฟล์แนบ (รูปภาพ) จาก Line Message เพื่อเตรียมส่งต่อให้ AI วิเคราะห์ต่อไป หรือใช้ค้นหาข้อมูลอ้างอิงอื่นๆ"
+                },
+                action: {
+                    title: "Action (การกระทำสุดท้าย)",
+                    text: "Module นี้สั่งการให้ Gemini ทำการ 'วิเคราะห์รูปภาพ' และสั่งให้ Google Sheets ทำการ 'บันทึกข้อมูล JSON ที่สะอาดแล้ว'"
+                }
+            };
+
+            function updateExplanation(id) {
+                explanationTitle.textContent = explanations[id].title;
+                explanationText.textContent = explanations[id].text;
+
+                modules.forEach(m => {
+                    m.classList.remove('border-indigo-700', 'bg-indigo-100', 'text-indigo-900', 'font-bold');
+                    m.classList.add('border-gray-300', 'bg-gray-100', 'text-slate-800', 'font-semibold');
+                });
+
+                const activeModule = document.getElementById(id);
+                activeModule.classList.add('border-indigo-700', 'bg-indigo-100', 'text-indigo-900', 'font-bold');
+                activeModule.classList.remove('border-gray-300', 'bg-gray-100', 'text-slate-800', 'font-semibold');
+            }
+
+            modules.forEach(module => {
+                module.addEventListener('click', () => {
+                    updateExplanation(module.id);
+                });
+            });
+            
+            updateExplanation('trigger');
+
+            // --- Use Cases Section Tabs ---
+            const tabs = document.querySelectorAll('.use-case-tab');
+            const contents = document.querySelectorAll('.use-case-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetId = tab.dataset.tab;
+
+                    tabs.forEach(t => {
+                        t.classList.remove('tab-active');
+                        t.classList.add('text-slate-500', 'border-transparent');
+                    });
+                    tab.classList.add('tab-active');
+                    tab.classList.remove('text-slate-500', 'border-transparent');
+
+                    contents.forEach(content => {
+                        if (content.id === targetId) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // --- Advanced Features Accordion ---
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('.accordion-icon');
+                    
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.textContent = '➕';
+                    } else {
+                        document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
+                        document.querySelectorAll('.accordion-icon').forEach(i => i.textContent = '➕');
+                        content.style.maxHeight = content.scrollHeight + 30 + "px"; // Add buffer
+                        icon.textContent = '➖';
+                    }
+                });
+            });
+
+            // --- AI Workshop Accordion Logic (NEW) ---
+            const stepHeaders = document.querySelectorAll('.step-header');
+            stepHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('.step-icon');
+                    
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.textContent = '➕';
+                    } else {
+                        // Collapse all other steps in this workshop section
+                        document.querySelectorAll('.step-content').forEach(c => c.style.maxHeight = null);
+                        document.querySelectorAll('.step-icon').forEach(i => i.textContent = '➕');
+                        
+                        // Open the clicked one
+                        content.style.maxHeight = content.scrollHeight + 50 + "px"; // Add generous buffer
+                        icon.textContent = '➖';
+                    }
+                });
+            });
+
+            // --- Chart.js Initialization for Automation Impact Section ---
+            const timeCtx = document.getElementById('timeSavedChart');
+            const accCtx = document.getElementById('accuracyChart');
+
+            // Chart 1: Time Saved
+            new Chart(timeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['งานแมนนวล (ชั่วโมง)', 'งานอัตโนมัติ (ชั่วโมง)'],
+                    datasets: [{
+                        data: [120, 15],
+                        backgroundColor: [
+                            'rgb(79, 70, 229, 0.8)', /* Indigo-600 */
+                            'rgb(10, 150, 200, 1)' /* Custom Blue */
+                        ],
+                        borderRadius: 8,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false 
+                            },
+                            title: {
+                                display: true,
+                                text: 'ชั่วโมง (Hours)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false 
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: '120 ชั่วโมงที่ใช้ไป เหลือเพียง 15 ชั่วโมง (ประหยัด 87.5%)',
+                            font: { size: 16, weight: 'bold' }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Accuracy
+            new Chart(accCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['ความแม่นยำ (Automated)', 'ข้อผิดพลาด (Manual)'],
+                    datasets: [{
+                        data: [98.5, 1.5],
+                        backgroundColor: [
+                            'rgb(16, 185, 129, 1)', /* Green-500 */
+                            'rgb(249, 115, 22, 0.8)' /* Orange-500 */
+                        ],
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                generateLabels: function(chart) {
+                                    const data = chart.data;
+                                    if (data.labels.length && data.datasets.length) {
+                                        return data.labels.map((label, i) => {
+                                            const meta = chart.getDatasetMeta(0);
+                                            const total = meta.total;
+                                            const value = data.datasets[0].data[i];
+                                            const percentage = parseFloat((value / total * 100).toFixed(1));
+                                            return {
+                                                text: `${label}: ${percentage}%`,
+                                                fillStyle: data.datasets[0].backgroundColor[i],
+                                                strokeStyle: 'white',
+                                                lineWidth: 2,
+                                                hidden: isNaN(value) || meta.data[i].hidden,
+                                                index: i
+                                            };
+                                        });
+                                    }
+                                    return [];
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'ความแม่นยำสูงถึง 98.5% (เทียบกับมนุษย์)',
+                            font: { size: 16, weight: 'bold' }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
